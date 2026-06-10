@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+.venv/
+venv/
+ENV/
+
+# Environment secrets — NEVER COMMIT
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Alembic
+migrations/versions/*.pyc
+
+# Docker
+docker/nginx/certs/
+
+# Logs
+*.log
+logs/
+
+# Type checking
+.mypy_cache/
+.ruff_cache/
