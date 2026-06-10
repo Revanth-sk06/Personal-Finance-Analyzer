@@ -71,5 +71,24 @@ class AgentOrchestrator:
             logger.info("categorization_skipped", reason="no uncategorized transactions")
         
         # Step 3: Advisory (M5)
+        logger.info("advisory_started", run_id=str(run_id))
+        from app.agents.budget_advisor.agent import BudgetAdvisorAgent
+        from app.db.models.analysis_run import AnalysisRun
+        
+        advisor = BudgetAdvisorAgent(self.db, user_id)
+        advisor_response = await advisor.analyze_and_advise(start_date, end_date)
+        
+        # Update AnalysisRun record
+        run_query = select(AnalysisRun).where(AnalysisRun.id == run_id)
+        run_result = await self.db.execute(run_query)
+        run = run_result.scalar_one_or_none()
+        
+        if run:
+            # We can separate health score / raw metrics into result_summary if needed,
+            # but for now we store the entire Pydantic object dump into recommendations
+            run.recommendations = advisor_response.model_dump(mode="json")
+            run.status = "COMPLETED"
+            
+        await self.db.commit()
         
         logger.info("pipeline_completed", run_id=str(run_id))

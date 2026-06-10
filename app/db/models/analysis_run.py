@@ -8,7 +8,7 @@ import uuid
 from datetime import UTC, datetime
 
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
-from sqlalchemy.dialects.postgresql import JSON, UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -49,7 +49,7 @@ class AnalysisRun(Base):
 
     # ── Input Parameters ──────────────────────────────────────────────────────
     parameters: Mapped[dict] = mapped_column(
-        JSON,
+        JSONB,
         nullable=False,
         default=dict,
         server_default="{}",
@@ -59,12 +59,12 @@ class AnalysisRun(Base):
     # ── Results ───────────────────────────────────────────────────────────────
     # M1 Decision: structured JSON for recommendations
     result_summary: Mapped[dict | None] = mapped_column(
-        JSON,
+        JSONB,
         nullable=True,
         comment="High-level metrics: total_spend, category_breakdown, etc.",
     )
     recommendations: Mapped[dict | None] = mapped_column(
-        JSON,
+        JSONB,
         nullable=True,
         comment=(
             "Structured recommendations from Budget Advisor Agent. "
